@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Trash2, ArrowRight, Tag } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 
 export default function CartPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity, addToast } = useStore();
@@ -23,6 +24,7 @@ export default function CartPage() {
 
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO title="Shopping Bag" description="View items in your SAMREE shopping bag." noindex />
       <div className="container" style={{ paddingTop: 48, paddingBottom: 80 }}>
         <h1 style={{ fontFamily: 'var(--font-editorial)', fontSize: 40, fontWeight: 400, marginBottom: 40 }}>Shopping Bag</h1>
 

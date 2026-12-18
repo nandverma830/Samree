@@ -1,10 +1,32 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { collections } from '../data/products';
+import SEO from '../components/common/SEO';
 
 export default function CollectionsPage() {
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO
+        title="Curated Collections — Fashion, Accessories & Essentials"
+        description="Explore SAMREE's curated collections across women's wear, men's tailoring, fine accessories, lifestyle, and grocery essentials delivered across India."
+        keywords="SAMREE collections, women fashion collection, men fashion collection, accessories India, lifestyle products"
+        canonical="https://samree.store/collections"
+        schema={[
+          {
+            '@type': 'CollectionPage',
+            name: 'SAMREE Collections',
+            url: 'https://samree.store/collections',
+            description: 'Curated collections across fashion, accessories, lifestyle, and grocery essentials.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://samree.store/collections' },
+            ],
+          },
+        ]}
+      />
       {/* Hero */}
       <div style={{ background: 'var(--color-deep-black)', padding: '80px 0 60px', borderBottom: '1px solid var(--border-subtle)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, rgba(201,161,91,0.06) 0%, transparent 70%)' }} />

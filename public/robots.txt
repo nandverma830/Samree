@@ -3,5 +3,9 @@ Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
+Disallow: /login
+Disallow: /signup
+Disallow: /wishlist
+Disallow: /track-order
 
-Sitemap: https://samree.com/sitemap.xml
+Sitemap: https://samree.store/sitemap.xml

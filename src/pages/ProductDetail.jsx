@@ -435,12 +435,56 @@ export default function ProductDetailPage() {
     1: 'Poor — Disappointing'
   };
 
+  const productUrl = `https://samree.store/product/${product.slug}`;
+  const productSchema = [
+    {
+      '@type': 'Product',
+      name: product.name,
+      description: product.description,
+      image: product.images,
+      sku: `SAM-${product.id}`,
+      category: product.category,
+      brand: {
+        '@type': 'Brand',
+        name: product.brand || 'SAMREE',
+      },
+      offers: {
+        '@type': 'Offer',
+        url: productUrl,
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: product.inStock !== false
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@type': 'Organization',
+          name: 'SAMREE',
+          url: 'https://samree.store',
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+        { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://samree.store/shop' },
+        { '@type': 'ListItem', position: 3, name: product.category, item: `https://samree.store/collections/${product.category.toLowerCase()}` },
+        { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
+      ],
+    },
+  ];
+
   return (
     <div className="product-detail-root">
       <SEO
-        title={`${product.name} — Luxury ${product.category} | SAMREE`}
-        description={`${product.name} by SAMREE. ${product.description} Handcrafted in fine luxury materials with complimentary bespoke packaging and pan-India express courier.`}
-        canonical={`https://samree.com/product/${product.slug}`}
+        title={`${product.name} — ${product.category}`}
+        description={`${product.name} by SAMREE. ${product.description} Express pan-India delivery and 15-day hassle-free returns.`}
+        keywords={`${product.name}, ${product.category}, ${product.subcategory || ''}, SAMREE, buy online India`}
+        canonical={productUrl}
+        ogImage={product.images?.[0]}
+        type="product"
+        schema={productSchema}
       />
 
       <div className="container product-detail-container">
@@ -468,7 +512,7 @@ export default function ProductDetailPage() {
                   className={`gallery-thumb-btn ${i === selectedImage ? 'active' : ''}`}
                   aria-label={`View angle ${i + 1}`}
                 >
-                  <img src={img} alt="" />
+                  <img src={img} alt={`${product.name} - view ${i + 1}`} loading="lazy" />
                 </button>
               ))}
             </div>

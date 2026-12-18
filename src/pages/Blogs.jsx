@@ -101,9 +101,44 @@ export default function BlogsPage() {
   return (
     <div className="blogs-page-root">
       <SEO
-        title="Editorial Journal & Luxury Guides"
-        description="Discover the SAMREE Journal: In-depth perspectives on Haute Couture, heirloom jewellery curation, horology complications, and sustainable luxury living."
-        canonical="https://samree.com/blogs"
+        title={activeArticle ? activeArticle.title : 'Editorial Journal & Shopping Guides'}
+        description={activeArticle ? activeArticle.excerpt : 'Discover the SAMREE Journal: In-depth guides on fashion styling, jewellery care, horology, and mindful living.'}
+        keywords={activeArticle ? activeArticle.tags?.join(', ') : 'SAMREE blog, fashion guides India, jewellery care, lifestyle journal'}
+        canonical="https://samree.store/blogs"
+        ogImage={activeArticle?.coverImage}
+        type={activeArticle ? 'article' : 'website'}
+        schema={[
+          activeArticle
+            ? {
+                '@type': 'Article',
+                headline: activeArticle.title,
+                description: activeArticle.excerpt,
+                image: activeArticle.coverImage,
+                author: {
+                  '@type': 'Person',
+                  name: activeArticle.author?.name || 'SAMREE Editorial',
+                },
+                publisher: {
+                  '@type': 'Organization',
+                  name: 'SAMREE',
+                  url: 'https://samree.store',
+                },
+                mainEntityOfPage: 'https://samree.store/blogs',
+              }
+            : {
+                '@type': 'Blog',
+                name: 'SAMREE Editorial Journal',
+                url: 'https://samree.store/blogs',
+                description: 'Essays and shopping guides on fashion, jewellery, and everyday essentials.',
+              },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              { '@type': 'ListItem', position: 2, name: 'Journal & Blogs', item: 'https://samree.store/blogs' },
+            ],
+          },
+        ]}
       />
 
       {/* ─── 1. LUXURY EDITORIAL HERO ─── */}
@@ -364,9 +399,9 @@ export default function BlogsPage() {
 
             {/* Modal Article Content */}
             <div className="article-modal-body">
-              <h1 id="modal-article-title" className="article-modal-title">
+              <h2 id="modal-article-title" className="article-modal-title">
                 {activeArticle.title}
-              </h1>
+              </h2>
 
               {/* Author Row */}
               <div className="article-modal-author-row">

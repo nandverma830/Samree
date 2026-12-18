@@ -514,7 +514,7 @@ export const faqs = [
     category: 'Orders',
     questions: [
       { q: 'How do I place an order?', a: 'Browse our collections, select your items and sizes, add to cart, and proceed to checkout. We accept UPI, credit/debit cards, net banking, and cash on delivery.' },
-      { q: 'Can I modify or cancel my order?', a: 'Orders can be modified or cancelled within 2 hours of placement. Please contact our support team at nand@samree.com with your order number.' },
+      { q: 'Can I modify or cancel my order?', a: 'Orders can be modified or cancelled within 2 hours of placement. Please contact our support team at storesamree@gmail.com or +91 93062 72346 with your order number.' },
       { q: 'Do you accept bulk orders?', a: 'Yes, we do accept bulk orders for corporate gifting and events. Please reach out to us directly for special pricing.' },
     ],
   },

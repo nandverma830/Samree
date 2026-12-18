@@ -8,6 +8,7 @@ import { InstagramIcon as Instagram } from '../components/ui/SocialIcons';
 import ProductCard from '../components/ui/ProductCard';
 import { products, testimonials } from '../data/products';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 import './Home.css';
 
 // Hero Slides matching luxury aesthetic with verified high-res assets
@@ -171,6 +172,12 @@ export default function HomePage() {
 
   return (
     <div className="samree-home-root">
+      <SEO
+        title="SAMREE — Quality Fashion, Accessories & Everyday Essentials | Online Shopping India"
+        description="Shop curated women's & men's fashion, watches, fine jewellery, accessories, and everyday grocery essentials across India at SAMREE (samree.store)."
+        keywords="SAMREE, samree.store, online shopping India, women fashion, men fashion, watches, jewellery, grocery essentials, Hisar Haryana"
+        canonical="https://samree.store/"
+      />
       {/* ────────────────────────────────────────────────────────
           1. HERO SECTION (FULL-BLEED BACKGROUND SLIDER & LUXURY STAGE)
       ──────────────────────────────────────────────────────── */}

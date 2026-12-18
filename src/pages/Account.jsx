@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Package, Heart, MapPin, User, Bell, LogOut, ChevronRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 
 const sidebarLinks = [
   { label: 'Overview', href: '/account', icon: <User size={16} /> },
@@ -34,6 +35,7 @@ export default function AccountPage() {
 
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO title="My Account" description="Manage your SAMREE orders, addresses, and profile." noindex />
       <div className="page-hero">
         <div className="container">
           <span className="eyebrow">MY ACCOUNT</span>

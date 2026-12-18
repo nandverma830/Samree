@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Shield, Truck, RotateCcw, Clock, HelpCircle, Search, ChevronDown, CheckCircle, Package } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function InfoPage({ pageType: propPageType }) {
   const location = useLocation();
@@ -51,7 +52,7 @@ export default function InfoPage({ pageType: propPageType }) {
     },
     {
       q: 'How do I initiate a return or exchange?',
-      a: 'SAMREE offers a hassle-free 15-day return and exchange policy on unworn, unwashed apparel and lifestyle items with original tags intact. You can initiate a return directly from our Returns portal or by contacting customer support at nand@samree.com.',
+      a: 'SAMREE offers a hassle-free 15-day return and exchange policy on unworn, unwashed apparel and lifestyle items with original tags intact. You can initiate a return directly from our Returns portal or by contacting customer support at storesamree@gmail.com.',
     },
     {
       q: 'Are your grocery items certified and freshly packed?',
@@ -63,7 +64,7 @@ export default function InfoPage({ pageType: propPageType }) {
     },
     {
       q: 'Can I change or cancel my order after placing it?',
-      a: 'Orders can be modified or cancelled within 2 hours of placement before they enter the dispatch pipeline. Please reach out promptly to +91 99921 50052 or email us with your Order ID.',
+      a: 'Orders can be modified or cancelled within 2 hours of placement before they enter the dispatch pipeline. Please reach out promptly to +91 93062 72346 / +91 99921 50052 or email storesamree@gmail.com with your Order ID.',
     },
     {
       q: 'Do you ship internationally?',
@@ -75,8 +76,77 @@ export default function InfoPage({ pageType: propPageType }) {
     (item) => item.q.toLowerCase().includes(faqSearch.toLowerCase()) || item.a.toLowerCase().includes(faqSearch.toLowerCase())
   );
 
+  const seoMetaMap = {
+    faq: {
+      title: 'Frequently Asked Questions (FAQ)',
+      description: 'Find answers about SAMREE shipping, 15-day returns, payment options (UPI, COD, cards), and grocery quality standards across India.',
+    },
+    shipping: {
+      title: 'Shipping & Delivery Policy',
+      description: 'Learn about SAMREE express pan-India shipping, free delivery above ₹999, and 2–5 business day courier timelines.',
+    },
+    returns: {
+      title: 'Returns & Refunds Policy',
+      description: 'SAMREE offers a hassle-free 15-day return and exchange policy across 19,000+ Indian pincodes.',
+    },
+    'track-order': {
+      title: 'Track Your Order',
+      description: 'Track your SAMREE order status and express courier delivery timeline.',
+      noindex: true,
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      description: 'Read how SAMREE protects your personal data, payment security, and privacy on samree.store.',
+    },
+    terms: {
+      title: 'Terms and Conditions',
+      description: 'Review SAMREE’s Terms and Conditions of use for shopping on samree.store.',
+    },
+    'cookie-policy': {
+      title: 'Cookie Policy',
+      description: 'Learn how SAMREE uses cookies and preferences on samree.store.',
+    },
+  };
+  const currentSeo = seoMetaMap[type] || seoMetaMap.faq;
+  const canonicalUrl = `https://samree.store/${type}`;
+  const faqSchema = type === 'faq'
+    ? [
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqData.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+            { '@type': 'ListItem', position: 2, name: 'FAQ', item: canonicalUrl },
+          ],
+        },
+      ]
+    : {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+          { '@type': 'ListItem', position: 2, name: currentSeo.title, item: canonicalUrl },
+        ],
+      };
+
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh', color: 'var(--color-pure-white)' }}>
+      <SEO
+        title={currentSeo.title}
+        description={currentSeo.description}
+        canonical={canonicalUrl}
+        noindex={Boolean(currentSeo.noindex)}
+        schema={faqSchema}
+      />
       {/* Hero */}
       <div className="page-hero">
         <div className="container">
@@ -392,7 +462,7 @@ export default function InfoPage({ pageType: propPageType }) {
               {type === 'cookie-policy' && 'Cookie and Data Preferences'}
             </h2>
             <p style={{ marginBottom: 18 }}>
-              This policy describes how SAMREE (“we”, “us”, or “our”) collects, secures, and handles personal information when you access or interact with samree.com, our mobile web apps, and associated digital services.
+              This policy describes how SAMREE (“we”, “us”, or “our”) collects, secures, and handles personal information when you access or interact with samree.store, our mobile web apps, and associated digital services.
             </p>
             <h3 style={{ fontSize: 16, color: '#fff', marginTop: 24, marginBottom: 10 }}>1. Data Security & Encryption</h3>
             <p style={{ marginBottom: 18 }}>
@@ -405,7 +475,7 @@ export default function InfoPage({ pageType: propPageType }) {
             <h3 style={{ fontSize: 16, color: '#fff', marginTop: 24, marginBottom: 10 }}>3. Contact Our Data Protection Officer</h3>
             <p>
               For privacy or terms inquiries, write to: <br />
-              <strong style={{ color: 'var(--color-gold)' }}>nand@samree.com</strong> | SAMREE Legal Dept., Paschim Vihar Phase 2, Hisar, Haryana, India.
+              <strong style={{ color: 'var(--color-gold)' }}>storesamree@gmail.com</strong> | SAMREE Legal Dept., Paschim Vihar Phase 2, Hisar, Haryana, India.
             </p>
           </div>
         )}

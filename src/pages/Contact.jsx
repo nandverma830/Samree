@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -10,6 +11,26 @@ export default function ContactPage() {
 
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO
+        title="Contact SAMREE — Customer Support & Enquiries"
+        description="Contact SAMREE customer support in Hisar, Haryana for order assistance, product enquiries, or returns. Reach us at storesamree@gmail.com, +91 93062 72346, or +91 99921 50052."
+        keywords="contact SAMREE, SAMREE customer care, SAMREE Hisar, +91 93062 72346, +91 99921 50052, storesamree@gmail.com"
+        canonical="https://samree.store/contact"
+        schema={[
+          {
+            '@type': 'ContactPage',
+            name: 'Contact SAMREE',
+            url: 'https://samree.store/contact',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              { '@type': 'ListItem', position: 2, name: 'Contact Us', item: 'https://samree.store/contact' },
+            ],
+          },
+        ]}
+      />
       <div className="page-hero">
         <div className="container">
           <span className="eyebrow">REACH OUT</span>
@@ -27,8 +48,9 @@ export default function ContactPage() {
             <div style={{ marginBottom: 40 }}>
               <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: 20 }}>CUSTOMER SUPPORT</p>
               {[
-                { icon: <Mail size={16} />, label: 'Email', value: 'nand@samree.com', href: 'mailto:nand@samree.com' },
-                { icon: <Phone size={16} />, label: 'Phone', value: '+91 99921 50052', href: 'tel:+919992150052' },
+                { icon: <Mail size={16} />, label: 'Email', value: 'storesamree@gmail.com', href: 'mailto:storesamree@gmail.com' },
+                { icon: <Phone size={16} />, label: 'Primary Phone', value: '+91 93062 72346', href: 'tel:+919306272346' },
+                { icon: <Phone size={16} />, label: 'Secondary Phone', value: '+91 99921 50052', href: 'tel:+919992150052' },
                 { icon: <MapPin size={16} />, label: 'Address', value: 'Paschim Vihar Phase 2, Hisar, Haryana, India', href: null },
               ].map((item) => (
                 <div key={item.label} style={{ display: 'flex', gap: 16, marginBottom: 20, alignItems: 'flex-start' }}>

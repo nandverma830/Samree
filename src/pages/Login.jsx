@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { Eye, EyeOff } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function LoginPage() {
   const { login } = useStore();
@@ -17,6 +18,7 @@ export default function LoginPage() {
 
   return (
     <div style={{ paddingTop: 88, minHeight: '100vh', display: 'grid', gridTemplateColumns: '55% 45%', background: 'var(--color-primary-black)' }}>
+      <SEO title="Sign In" description="Sign in to your SAMREE account." noindex />
       {/* Left Image */}
       <div style={{ position: 'relative', overflow: 'hidden' }}>
         <img

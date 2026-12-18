@@ -25,9 +25,13 @@ export default function Footer() {
               SAMREE brings together premium fashion, fine heirlooms and everyday grocery essentials through a carefully curated shopping experience.
             </p>
             <div className="footer-contact-list">
-              <a href="mailto:nand@samree.com" className="footer-contact-item">
+              <a href="mailto:storesamree@gmail.com" className="footer-contact-item">
                 <Mail size={14} />
-                nand@samree.com
+                storesamree@gmail.com
+              </a>
+              <a href="tel:+919306272346" className="footer-contact-item">
+                <Phone size={14} />
+                +91 93062 72346
               </a>
               <a href="tel:+919992150052" className="footer-contact-item">
                 <Phone size={14} />

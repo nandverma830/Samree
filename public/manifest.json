@@ -1,0 +1,16 @@
+{
+  "name": "SAMREE",
+  "short_name": "SAMREE",
+  "description": "SAMREE Official Online Store — Quality Fashion, Watches, Jewellery, Accessories & Everyday Grocery Essentials in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 
 export default function SignupPage() {
   const { login } = useStore();
@@ -18,6 +19,7 @@ export default function SignupPage() {
 
   return (
     <div style={{ paddingTop: 88, minHeight: '100vh', background: 'var(--color-primary-black)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '88px 20px 60px' }}>
+      <SEO title="Create Account" description="Create your SAMREE shopping account." noindex />
       <div style={{ width: '100%', maxWidth: 500 }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <Link to="/"><img src="/logo.png" alt="SAMREE" style={{ height: 28, filter: 'brightness(0) invert(1)', margin: '0 auto 24px' }} /></Link>

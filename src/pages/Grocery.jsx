@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { groceryProducts } from '../data/products';
 import { ShoppingCart, Plus, Minus, Search } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 
 const cats = ['All', 'Fresh & Everyday', 'Pantry Staples', 'Beverages', 'Snacks', 'Personal Care', 'Household'];
 
@@ -22,6 +23,27 @@ export default function GroceryPage() {
 
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO
+        title="Grocery & Gourmet Pantry Essentials Online"
+        description="Shop quality everyday grocery & pantry essentials at SAMREE — organic green tea, cold-pressed olive oil, California almonds, and Himalayan pink salt."
+        keywords="SAMREE grocery, online grocery India, organic green tea, cold pressed olive oil, almonds, pantry staples"
+        canonical="https://samree.store/grocery"
+        schema={[
+          {
+            '@type': 'CollectionPage',
+            name: 'SAMREE Grocery & Pantry Essentials',
+            url: 'https://samree.store/grocery',
+            description: 'Quality everyday grocery and pantry staples curated by SAMREE.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              { '@type': 'ListItem', position: 2, name: 'Grocery', item: 'https://samree.store/grocery' },
+            ],
+          },
+        ]}
+      />
       {/* Hero */}
       <div style={{ position: 'relative', padding: '80px 0 60px', background: 'var(--color-warm-ivory)', overflow: 'hidden' }}>
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>

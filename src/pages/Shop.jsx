@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams, useParams } from 'react-router-dom';
 import { products } from '../data/products';
 import ProductCard from '../components/ui/ProductCard';
+import SEO from '../components/common/SEO';
 import { Filter, SlidersHorizontal, X, ChevronDown, Check, Grid3X3, LayoutGrid } from 'lucide-react';
 import './Shop.css';
 
@@ -22,11 +23,31 @@ const sortOptions = [
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { category: routeCategory } = useParams();
+
+  const normalizedRouteCategory = routeCategory
+    ? categories.find((c) => c.toLowerCase() === routeCategory.toLowerCase()) || 'All'
+    : null;
+  const searchQuery = searchParams.get('q') || '';
 
   // Filters state
   const [selectedCategories, setSelectedCategories] = useState(
-    searchParams.get('category') ? [searchParams.get('category')] : ['All']
+    normalizedRouteCategory
+      ? [normalizedRouteCategory]
+      : searchParams.get('category')
+        ? [searchParams.get('category')]
+        : ['All']
   );
+
+  useEffect(() => {
+    if (normalizedRouteCategory) {
+      setSelectedCategories([normalizedRouteCategory]);
+    } else if (searchParams.get('category')) {
+      setSelectedCategories([searchParams.get('category')]);
+    } else if (!routeCategory) {
+      setSelectedCategories(['All']);
+    }
+  }, [normalizedRouteCategory, routeCategory, searchParams]);
   const [selectedPrices, setSelectedPrices] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [sortBy, setSortBy] = useState('featured');
@@ -73,6 +94,18 @@ export default function ShopPage() {
   const filtered = useMemo(() => {
     let result = [...products];
 
+    // Search query (?q=)
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      result = result.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.category?.toLowerCase().includes(q) ||
+          p.subcategory?.toLowerCase().includes(q) ||
+          p.description?.toLowerCase().includes(q)
+      );
+    }
+
     // Category
     if (!selectedCategories.includes('All')) {
       result = result.filter((p) => selectedCategories.includes(p.category));
@@ -101,7 +134,7 @@ export default function ShopPage() {
     else if (sortBy === 'rating') result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
     return result;
-  }, [selectedCategories, selectedPrices, selectedSizes, sortBy]);
+  }, [selectedCategories, selectedPrices, selectedSizes, sortBy, searchQuery]);
 
   const activeFilters = [
     ...selectedCategories.filter((c) => c !== 'All'),
@@ -109,13 +142,57 @@ export default function ShopPage() {
     ...selectedSizes,
   ];
 
+  const activeCategoryLabel = normalizedRouteCategory && normalizedRouteCategory !== 'All'
+    ? normalizedRouteCategory
+    : null;
+  const pageTitle = activeCategoryLabel
+    ? `${activeCategoryLabel} Collection — Shop Online India`
+    : searchQuery
+      ? `Search Results for "${searchQuery}"`
+      : 'Shop All Products — Fashion, Jewellery & Accessories';
+  const pageDescription = activeCategoryLabel
+    ? `Explore SAMREE's ${activeCategoryLabel} collection. Quality products, fair pricing, and express pan-India delivery.`
+    : 'Browse SAMREE’s curated catalog of women’s & men’s fashion, watches, jewellery, bags, and lifestyle essentials delivered across India.';
+  const canonicalUrl = activeCategoryLabel
+    ? `https://samree.store/collections/${activeCategoryLabel.toLowerCase()}`
+    : 'https://samree.store/shop';
+
   return (
     <div className="shop-page-wrapper">
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        keywords={`SAMREE ${activeCategoryLabel || 'shop'}, online shopping India, ${activeCategoryLabel ? activeCategoryLabel.toLowerCase() + ' fashion India' : 'watches jewellery bags blazers'}`}
+        canonical={canonicalUrl}
+        noindex={Boolean(searchQuery)}
+        schema={[
+          {
+            '@type': 'CollectionPage',
+            name: activeCategoryLabel ? `${activeCategoryLabel} Collection` : 'SAMREE Shop',
+            url: canonicalUrl,
+            description: pageDescription,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              ...(activeCategoryLabel
+                ? [
+                    { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://samree.store/collections' },
+                    { '@type': 'ListItem', position: 3, name: activeCategoryLabel, item: canonicalUrl },
+                  ]
+                : [{ '@type': 'ListItem', position: 2, name: 'Shop', item: canonicalUrl }]),
+            ],
+          },
+        ]}
+      />
       <div className="container">
         {/* Breadcrumb & Header */}
         <div className="shop-header">
           <span className="gold-eyebrow">CATALOG ARCHIVE</span>
-          <h1 className="luxury-serif-title shop-title">Curated Collection</h1>
+          <h1 className="luxury-serif-title shop-title">
+            {activeCategoryLabel ? `${activeCategoryLabel} Collection` : 'Curated Collection'}
+          </h1>
           <p className="shop-subtitle">
             Showing {filtered.length} impeccably crafted pieces tailored for enduring elegance.
           </p>

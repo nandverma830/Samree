@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function AboutPage() {
   const sections = [
@@ -10,6 +11,27 @@ export default function AboutPage() {
 
   return (
     <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO
+        title="About SAMREE — Our Story & Quality Promise"
+        description="Learn about SAMREE, founded by Nand Verma in Hisar, Haryana, India — bringing together affordable, quality fashion, accessories, and everyday essentials."
+        keywords="about SAMREE, Nand Verma, SAMREE Hisar Haryana, Indian ecommerce brand"
+        canonical="https://samree.store/about"
+        schema={[
+          {
+            '@type': 'AboutPage',
+            name: 'About SAMREE',
+            url: 'https://samree.store/about',
+            description: 'Founded in Hisar, Haryana, SAMREE curates quality fashion, lifestyle, and grocery essentials across India.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samree.store/' },
+              { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://samree.store/about' },
+            ],
+          },
+        ]}
+      />
       {/* Hero */}
       <div style={{ position: 'relative', height: 560, overflow: 'hidden' }}>
         <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600&q=85" alt="About SAMREE" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -32,7 +54,7 @@ export default function AboutPage() {
             {s.imgLeft ? (
               <>
                 <div style={{ borderRadius: 6, overflow: 'hidden', aspectRatio: '4/3' }}>
-                  <img src={s.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={s.image} alt={`${s.title} — SAMREE`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
                   <span className="eyebrow">{s.title}</span>
@@ -46,7 +68,7 @@ export default function AboutPage() {
                   <p style={{ fontSize: 16, lineHeight: 1.85, color: i % 2 === 0 ? 'var(--color-muted-gray)' : '#4a4235', marginTop: 8 }}>{s.content}</p>
                 </div>
                 <div style={{ borderRadius: 6, overflow: 'hidden', aspectRatio: '4/3' }}>
-                  <img src={s.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={s.image} alt={`${s.title} — SAMREE`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               </>
             )}

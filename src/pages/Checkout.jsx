@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, Shield } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import SEO from '../components/common/SEO';
 
 const steps = ['Contact', 'Delivery', 'Payment', 'Review'];
 
@@ -34,6 +35,7 @@ export default function CheckoutPage() {
   if (orderPlaced) {
     return (
       <div style={{ paddingTop: 88, background: 'var(--color-primary-black)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <SEO title="Order Confirmed" description="Your SAMREE order confirmation." noindex />
         <div style={{ textAlign: 'center', maxWidth: 520, padding: '0 20px' }}>
           <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'rgba(201,161,91,0.12)', border: '2px solid var(--color-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 32px', color: 'var(--color-gold)' }}>
             <Check size={36} />
@@ -55,6 +57,7 @@ export default function CheckoutPage() {
 
   return (
     <div style={{ paddingTop: 0, background: 'var(--color-primary-black)', minHeight: '100vh' }}>
+      <SEO title="Secure Checkout" description="Complete your SAMREE order securely." noindex />
       {/* Checkout Header */}
       <header style={{ background: 'var(--color-deep-black)', borderBottom: '1px solid var(--border-subtle)', height: 72, display: 'flex', alignItems: 'center', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
